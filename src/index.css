@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-portal-primary: var(--color-primary);
+  --color-portal-dark: var(--color-dark-blue);
+  --color-portal-secondary-accent: var(--color-secondary-blue);
+  --color-portal-bg: var(--color-bg);
+  --color-portal-sidebar: var(--color-sidebar);
+  --color-portal-sidebar-border: var(--color-sidebar-border);
+  --color-portal-card: var(--color-card);
+  --color-portal-card-subtle: var(--color-card-subtle);
+  --color-portal-accent: var(--color-accent);
+  --color-portal-text: var(--color-text);
+  --color-portal-secondary: var(--color-text-secondary);
+  --color-portal: var(--color-border);
+  --color-portal-input: var(--color-input);
+  --color-portal-input-border: var(--color-input-border);
+  --color-portal-hover: var(--color-hover);
+
+  --color-status-safe: var(--color-safe);
+  --color-status-moderate: var(--color-moderate);
+  --color-status-warning: var(--color-warning);
+  --color-status-critical: var(--color-critical);
+  --color-status-offline: var(--color-offline);
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+@layer base {
+  :root {
+    --color-primary: #1D4ED8;
+    --color-dark-blue: #0F2942;
+    --color-secondary-blue: #2563EB;
+    --color-bg: #F4F7FB;
+    --color-sidebar: #FFFFFF;
+    --color-sidebar-border: #DCE5F0;
+    --color-card: #FFFFFF;
+    --color-card-subtle: #EDF2F8;
+    --color-accent: #3B82F6;
+    --color-text: #0F1F35;
+    --color-text-secondary: #51647A;
+    --color-border: #DCE5F0;
+    --color-input: #FFFFFF;
+    --color-input-border: #CFDCEB;
+    --color-hover: #E6EEF7;
+
+    --color-safe: #16A34A;
+    --color-moderate: #D97706;
+    --color-warning: #EA580C;
+    --color-critical: #DC2626;
+    --color-offline: #64748B;
+
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  .dark {
+    --color-primary: #3B82F6;
+    --color-dark-blue: #0A192C;
+    --color-secondary-blue: #60A5FA;
+    --color-bg: #0B192C;
+    --color-sidebar: #081322;
+    --color-sidebar-border: #1E3554;
+    --color-card: #11253E;
+    --color-card-subtle: #0D1E33;
+    --color-accent: #60A5FA;
+    --color-text: #F1F5FA;
+    --color-text-secondary: #9FB4CC;
+    --color-border: #1E3554;
+    --color-input: #0A192C;
+    --color-input-border: #1E3554;
+    --color-hover: #173152;
+
+    --color-safe: #22C55E;
+    --color-moderate: #F59E0B;
+    --color-warning: #F97316;
+    --color-critical: #EF4444;
+    --color-offline: #94A3B8;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* =========================================================
+   MAHARASHTRA MAP POP / SCALE ANIMATIONS (POLYGONS & MARKERS)
+   ========================================================= */
+
+/* District Polygon Hover Styling */
+path.leaflet-interactive {
+  transition: fill 0.2s ease,
+              fill-opacity 0.2s ease,
+              stroke 0.2s ease,
+              stroke-width 0.2s ease,
+              filter 0.25s ease;
+}
+
+path.leaflet-interactive:hover {
+  filter: drop-shadow(0 4px 8px rgba(15, 41, 66, 0.28));
+  cursor: pointer;
+}
+
+/* Station Marker Hover Pop Animation - Applied strictly to inner container to preserve Leaflet's transform: translate3d and _leaflet_pos */
+.station-gis-dot > div,
+.custom-station-pin > div {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              filter 0.2s ease;
+  transform-origin: center center;
+}
+
+.station-gis-dot:hover > div,
+.custom-station-pin:hover > div {
+  transform: scale(1.35);
+  filter: drop-shadow(0 4px 10px rgba(15, 41, 66, 0.4));
+}
+
+.station-gis-dot .station-pin-core,
+.custom-station-pin .station-pin-core {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+}
+
+.station-gis-dot:hover .station-pin-core,
+.custom-station-pin:hover .station-pin-core {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 4px 12px rgba(15, 41, 66, 0.35);
+}
